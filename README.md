@@ -2,7 +2,7 @@
 
 This repository is a template for an Obsidian vault that you maintain together with an AI agent. A vault is a folder of linked Markdown notes that Obsidian displays as a connected knowledge base. An agent is a program such as Claude Code or Codex that reads the files in a folder, runs commands and edits files on your request. The template supplies the rules, conventions, procedures and checks that let the agent find earlier knowledge, propose changes with their reasons and keep the vault consistent while you decide what is accepted.
 
-It is meant for researchers and other knowledge workers who know Git and Markdown and want to keep knowledge across projects in one maintained place. You need no prior knowledge of the author's own system. All notes in the template are synthetic examples that show the form. The author uses the same structure as a personal research environment connected to project repositories. That personal content is not part of this repository.
+It is meant for researchers and other knowledge workers who know Git and Markdown and want to keep knowledge across projects in one maintained place. It is built for one person, the operator, who decides what is accepted. How a team shares a vault is not described. You need no prior knowledge of the author's own system. All notes in the template are synthetic examples that show the form. The author uses the same structure as a personal research environment connected to project repositories. That personal content is not part of this repository.
 
 The [method page](https://chpollin.github.io/second-brain-vault/) explains the approach for readers without technical background, in English and in German with `?lang=de`. This README is the technical entry.
 
