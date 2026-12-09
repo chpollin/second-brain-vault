@@ -75,12 +75,13 @@ Project knowledge base
 
 ## Decisions in force
 
-| Date | Decision | Reason and history |
-|---|---|---|
-| 2026-11-15 | One place for type registration, next steps by vault and repository, one category list, exit code 1 only for hard findings | [[Decision Log#2026-11-15 Rule sources aligned for the 1.0.0 release]] |
-| 2026-11-10 | The closing step of a session is curation: accepted knowledge at the level where it applies, outdated statements corrected or removed | [[Decision Log#2026-11-10 Curation as the closing step of a session]] |
-| 2026-09-20 | Project context follows explicit repository mappings and preserves the scope of transferred findings | [[Decision Log#2026-09-20 Research context across repositories]] |
-| 2026-09-19 | Persona initialisation uses a neutral template and stores personal drafts outside the public explorer | [[Decision Log#2026-09-19 Personal research persona initialisation]] |
-| 2026-09-19 | Skills preserve read-only entry, honor existing update instructions and keep expected test outcomes distinct from observed evidence | [[Decision Log#2026-09-19 Skill evaluation and bounded execution]] |
-| 2026-09-19 | After a change the neighbours that restate the document are brought into step | [[Decision Log#2026-09-19 Propagation after change]] |
-| 2026-09-19 | A skill replaces a rule by a pointer only when the rule stands at the target | [[Decision Log#2026-09-19 Pointers need a target]] |
+Newest first. Content and reason of each decision stand in [[Decision Log]].
+
+- [[Decision Log#2026-12-09 Rule changes, registers and usage tests]]
+- [[Decision Log#2026-11-15 Rule sources aligned for the 1.0.0 release]]
+- [[Decision Log#2026-11-10 Curation as the closing step of a session]]
+- [[Decision Log#2026-09-20 Research context across repositories]]
+- [[Decision Log#2026-09-19 Personal research persona initialisation]]
+- [[Decision Log#2026-09-19 Skill evaluation and bounded execution]]
+- [[Decision Log#2026-09-19 Propagation after change]]
+- [[Decision Log#2026-09-19 Pointers need a target]]

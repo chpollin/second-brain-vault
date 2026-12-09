@@ -2,6 +2,14 @@
 
 The template follows semantic versioning for the parts it declares stable below. A change that breaks one of them raises the major version. Each version also names its review state. `built` means that agents built it and the executable checks pass, `reviewed` that an independent agent with fresh context found no substantial issue, and `validated` that the owner accepted it for its stated purpose.
 
+## Unreleased
+
+### Changed
+
+- `Convention Curation Round` lists the places that a rule change checks and brings into step, shortens a superseded rule page at once, measures a new check before it is built and adds a usage test of the structure.
+- The register of decisions in `VAULT-OPERATIONS.md` carries only date and short title as links into `Vault Operations/Decision Log.md`.
+- `CLAUDE.md` separates documents read mainly by agents from knowledge documents written for human readers as well, and treats an agent's memory as provisional until its content becomes a rule. `AGENTS.md` was regenerated.
+
 ## 1.0.0 (2026-11-15), reviewed
 
 First declared release. The template has been developed in this repository since 2026-09-19, and the history before this version is in Git and in `knowledge/journal.md`.

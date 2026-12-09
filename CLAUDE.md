@@ -1,7 +1,7 @@
 ---
 type: vault-organisation
 created: 2026-08-28
-updated: 2026-11-10
+updated: 2026-12-09
 tags: [workflow, original]
 status: draft
 query-topics: [claude, rules, constitution, rule-tiers, convention-index]
@@ -23,7 +23,7 @@ The working mode in this paragraph, the session start, the topography and the co
 
 ## Control documents
 
-Five control documents live in the vault root. [[HOME]] is the navigation hub. [[ACTIVE-WORK]] holds the operational state and is the only place for next steps in the vault. Inside a project repository, unfinished work stands in the section `## Open` of its `knowledge/journal.md`, as [[Convention Knowledge Documents]] describes, and ACTIVE-WORK names only the next step the vault owes the project. [[VAULT-OPERATIONS]] holds the skill register, the glossary and the register of decisions. [[TAG-TAXONOMY]] is the controlled tag vocabulary. This file holds the rules, with [[AGENTS]] as its generated copy. Only a session started in the vault edits control documents, never a subagent.
+Five control documents live in the vault root. [[HOME]] is the navigation hub. [[ACTIVE-WORK]] holds the operational state and is the only place for next steps in the vault. Inside a project repository, unfinished work stands in the section `## Open` of its `knowledge/journal.md`, as [[Convention Knowledge Documents]] describes, and ACTIVE-WORK names only the next step the vault owes the project. [[VAULT-OPERATIONS]] holds the skill register, the glossary and the register of decisions. [[TAG-TAXONOMY]] is the controlled tag vocabulary. This file holds the rules, with [[AGENTS]] as its generated copy. Only a session started in the vault edits control documents, never a subagent. Control documents, registers and rule files are read mainly by agents, so they stay short and point to the place where a statement is maintained. Knowledge documents are written for human readers as well, and their readability has value of its own.
 
 ## Topography
 
@@ -44,7 +44,7 @@ Container is the folder and states the domain. Class is the frontmatter `type` a
 
 ## One place per statement
 
-Every statement and every rule has one maintained place. A concept lives in its note, a rule in its convention, a next step of the vault in [[ACTIVE-WORK]], project knowledge and open project work in the project repository. Other places link to it or restate it in one sentence with a link. Whoever changes a statement walks the inbound links of its document and brings every restatement into step, because a document that keeps an earlier state misleads more than a missing one.
+Every statement and every rule has one maintained place. A concept lives in its note, a rule in its convention, a next step of the vault in [[ACTIVE-WORK]], project knowledge and open project work in the project repository. Other places link to it or restate it in one sentence with a link, because a restatement in other words goes stale unnoticed. Whoever changes a statement brings its restatements into step as `.claude/rules/documents.md` describes, because a document that keeps an earlier state misleads more than a missing one.
 
 ## Document rules
 
@@ -52,7 +52,7 @@ Read `.claude/rules/documents.md` before working on a Markdown document. It gove
 
 ## How rules load
 
-The constitution is always loaded at session start through `CLAUDE.md` in Claude Code or the generated `AGENTS.md` in Codex. Configure other agents to read one of these files. Claude Code loads matching files under `.claude/rules/` by path. Agents without that mechanism must read the applicable rule files explicitly. Read conventions and skills when the task requires them. What must hold for every document belongs in a rules file, never in a skill, because a maintenance skill only runs when it is called.
+The constitution is always loaded at session start through `CLAUDE.md` in Claude Code or the generated `AGENTS.md` in Codex. Configure other agents to read one of these files. Claude Code loads matching files under `.claude/rules/` by path. Agents without that mechanism must read the applicable rule files explicitly. Read conventions and skills when the task requires them. What must hold for every document belongs in a rules file, never in a skill, because a maintenance skill only runs when it is called. A memory that an agent keeps across sessions is provisional. What can be stated as a rule for every future task of the same kind moves into this file, a rules file or a convention and is then deleted from the memory.
 
 ## Rule tiers
 

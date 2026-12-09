@@ -41,6 +41,14 @@ Rule copied into a procedure
 - Findings are classified as identical text, same claim in other words, or divergent. Divergent findings come first.
 - A pair that was examined and deliberately kept is recorded, so that the next round does not raise it again.
 
+## New checks
+
+Before a new check or audit tool is built, a manual pass or a prototype measures how often its error class occurs in the holdings. A prototype that finds almost nothing is discarded, and the measurement is recorded in [[Decision Log]], so that a later round does not build it again.
+
+## Usage test
+
+The structure is tested with questions from use. A reader without prior knowledge of the vault, for instance a subagent with fresh context, answers typical questions from the entry points, such as where a rule stands, what holds for a project or why a decision was taken. Per question the round counts the documents the reader had to open and records every place where it met diverging answers. A question that needs many documents is a routing finding, and a diverging answer is a finding of the class stale restatement. Questions and counts are recorded with the findings, so that a later round can repeat the test.
+
 ## Loss audit
 
 Before a passage is shortened to a pointer and before a document is deleted, state per intervention where each statement now stands and which substance disappeared, meaning examples, mechanisms, findings, and positions on contested terms. In doubt the passage is restored. Nothing is deleted before every inbound link has been moved.
@@ -59,7 +67,19 @@ Review lanes are subagents that read and never write. Each lane receives a bound
 
 ## Rule changes
 
-A rule change states its reason, names the templates, scripts and examples that depend on it, and updates them in the same move. It is recorded in [[Decision Log]] and registered in [[VAULT-OPERATIONS#Decisions in force]]. When the holdings violate a rule in their majority, the rule is examined first.
+A rule change states its reason and is recorded in [[Decision Log]]. The register in [[VAULT-OPERATIONS#Decisions in force]] carries per decision only its date and short title as a link to the log entry, and the content stands in the log alone. When a later decision supersedes an earlier one, the earlier entry keeps its place in the register and its short title gains the note `superseded by <date>`.
+
+Before the change is committed, every place that restates or enforces a rule is checked and brought into step in the same move.
+
+- `CLAUDE.md` and, through `python scripts/render_agents_md.py`, the generated `AGENTS.md`
+- the rule files under `.claude/rules/` and the other conventions
+- the skills under `.claude/skills/` with their references and `evals/`
+- the messages of `scripts/check_vault.py` and `scripts/hooks/pre-commit`, and the tests under `tests/`
+- the templates under `Vault Operations/Templates/` and the fixtures with their register
+- the glossary and the roles in [[VAULT-OPERATIONS]]
+- the README and the method page under `docs/`, including the prompts that users copy from them
+
+A rule page whose rule was superseded is shortened in the same move. It keeps only what still holds and names the place where the new rule stands.
 
 ## Related
 
