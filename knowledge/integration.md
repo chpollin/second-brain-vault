@@ -42,7 +42,7 @@ Distribution includes the method page and knowledge explorer under `docs/` and `
 
 The maintained personal vault remains the place where its own rules are used and revised. The initial template was derived manually. Whether future transfer of rules from the personal vault should be automated, or the template should become the upstream source for personal instances, remains an operator decision. Template-specific skill corrections do not automatically install into the personal vault.
 
-The research context exporter stays a private subproject of the former maintenance repository and is not part of this template. This template can be cloned independently and reads no private sibling repository at runtime.
+The research context exporter stays a private subproject of the interface repository and is not part of this template. This template can be cloned independently and reads no private sibling repository at runtime.
 
 ## Conceptual integration and publication boundaries
 
