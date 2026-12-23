@@ -84,5 +84,6 @@ Detail conventions live in `Vault Operations/Conventions/`. Read the matching on
 - [[Convention Project Overview]], before creating or updating a project hub
 - [[Convention Knowledge Documents]], before creating or refactoring documents in the `knowledge/` folder of a repository
 - [[Convention Skills]], before adding or changing a skill
+- [[Convention Versions and Review State]], before setting a version number or preparing a release in a project repository
 - [[Convention Curation Round]], for curation, audit and refactoring rounds and for every rule change
 - [[Convention Strand Notes]], a proposal not yet in force, before ordering notes into an argument

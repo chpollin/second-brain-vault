@@ -12,6 +12,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## What the MIT License does not cover
 
-The DHCraft mark (`dhcraft-mark-watercolor-128.png` and every other logo file in this repository) remains proprietary to Digital Humanities Craft. It may be shown on DHCraft sites that copy this folder and may not be used elsewhere without permission.
+The DHCraft logo is proprietary to Digital Humanities Craft. It is not part of this folder and may not be used without permission.
 
 The fonts under `fonts/` keep their own terms, the SIL Open Font License 1.1, given in `fonts/OFL-InstrumentSans.txt` and `fonts/OFL-Sora.txt`.

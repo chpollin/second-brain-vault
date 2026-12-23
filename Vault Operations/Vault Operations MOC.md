@@ -15,6 +15,7 @@ The vault's knowledge about itself. Rules stand in [[CLAUDE]], this map leads to
 - [[Convention Project Overview]] — the hub document of a project
 - [[Convention Knowledge Documents]] — the knowledge base of a repository
 - [[Convention Skills]] — how a skill is cut, built and tested
+- [[Convention Versions and Review State]] — what a version number promises and who has checked it
 - [[Convention Curation Round]] — curation, loss audit, delegation, rule changes
 - [[Convention Strand Notes]] — proposal for ordering notes into an argument, not yet in force
 

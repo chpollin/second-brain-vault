@@ -157,8 +157,8 @@ second-brain-vault/
 │   ├── Conventions/           detail rules, read on demand
 │   ├── Templates/             concept note, literature note, Project Overview, research persona
 │   ├── Fixtures/              synthetic documents with deliberate defects
-│   ├── Decision Log.md        why each rule holds
-│   ├── Done Log.md            finished work with its date
+│   ├── Decision Log.md        reasons of your rule changes, empty at the start
+│   ├── Done Log.md            finished work with its date, empty at the start
 │   └── Repo Directory.md      which repository belongs to which project
 ├── .claude/rules/             rules selected by document path
 ├── .claude/skills/            procedures, registered in VAULT-OPERATIONS.md
@@ -199,7 +199,7 @@ Each keeps its own specification in its own repository, and none is installed by
 
 ## Licence and citation
 
-Text and documentation, the HTML pages and the figures are licensed under CC BY 4.0, code under MIT, as [LICENSE.md](LICENSE.md) states. The scripts and stylesheets of the method page are MIT as well. The shared DHCraft files under `docs/assets/dhcraft/`, copied from [brand-assets](https://github.com/DigitalHumanitiesCraft/brand-assets), carry their own licence file: MIT for stylesheets and script, the DHCraft logo excluded, the fonts under the SIL Open Font License.
+Text and documentation, the HTML pages and the figures are licensed under CC BY 4.0, code under MIT, as [LICENSE.md](LICENSE.md) states. The scripts and stylesheets of the method page are MIT as well. The shared DHCraft files under `docs/assets/dhcraft/`, copied from [brand-assets](https://github.com/DigitalHumanitiesCraft/brand-assets), carry their own licence file: MIT for stylesheets and script, the fonts under the SIL Open Font License. The pages show a neutral placeholder mark, `docs/assets/mark.svg`, which you replace by your own.
 
 To cite the template, name author, title, version, year and repository, as `CITATION.cff` also states. Changes between versions and what each version declares stable are in [CHANGELOG.md](CHANGELOG.md).
 

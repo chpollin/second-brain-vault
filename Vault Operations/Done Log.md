@@ -8,7 +8,7 @@ query-topics: [done-log, finished-work]
 
 Finished work with its date, newest first, one line each. [[ACTIVE-WORK]] holds the present state only, so what is finished moves here.
 
-- 2026-09-19 Placeholder for a finished work package, with the project it belongs to
+Each line has the form `- YYYY-MM-DD Project, what was finished`.
 
 ## Related
 

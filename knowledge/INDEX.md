@@ -9,7 +9,8 @@ Read [project](project.md) for the purpose of Second Brain and the Open section 
 | Where do the vault, repositories, procedures and interfaces meet? | [Integration](integration.md) |
 | How should inquiry, the work interface and knowledge revision connect? | [Research workflow](research-workflow.md) |
 | How do the method page and knowledge explorer support understanding and evidence-based reading? | [Design](design.md) |
-| Why does the current arrangement exist? | [Journal](journal.md) |
+| Why do the rules of the template hold? | [Decisions](decisions.md) |
+| How did the current arrangement come about? | [Journal](journal.md) |
 | What input still needs integration? | [Journal](journal.md), section Open |
 | What did the bounded skill trials establish? | [Skill evaluation](skill-evaluation.md) |
 | What argument and proposed study does the manuscript present? | [Paper](paper.md) |

@@ -1,11 +1,17 @@
 # Changelog
 
-The template follows semantic versioning for the parts it declares stable below. A change that breaks one of them raises the major version. Each version also names its review state. `built` means that agents built it and the executable checks pass, `reviewed` that an independent agent with fresh context found no substantial issue, and `validated` that the owner accepted it for its stated purpose.
+The template follows semantic versioning for the parts it declares stable below. A change that breaks one of them raises the major version. Each version also names its review state, `built`, `reviewed` or `validated`, as [Convention Versions and Review State](Vault%20Operations/Conventions/Convention%20Versions%20and%20Review%20State.md) defines them.
 
 ## Unreleased
 
+### Added
+
+- `Convention Versions and Review State`, a short convention for version numbers and review states in project repositories.
+
 ### Changed
 
+- The pages and the favicon show a neutral placeholder mark, `docs/assets/mark.svg`, instead of the DHCraft logo.
+- `Vault Operations/Decision Log.md` and `Vault Operations/Done Log.md` ship empty. The decisions about the template and their reasons moved to `knowledge/decisions.md`.
 - `Convention Curation Round` lists the places that a rule change checks and brings into step, shortens a superseded rule page at once, measures a new check before it is built and adds a usage test of the structure.
 - The register of decisions in `VAULT-OPERATIONS.md` carries only date and short title as links into `Vault Operations/Decision Log.md`.
 - `CLAUDE.md` separates documents read mainly by agents from knowledge documents written for human readers as well, and treats an agent's memory as provisional until its content becomes a rule. `AGENTS.md` was regenerated.

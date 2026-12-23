@@ -75,13 +75,6 @@ Project knowledge base
 
 ## Decisions in force
 
-Newest first. Content and reason of each decision stand in [[Decision Log]].
+Newest first, one line per decision as a link to its section in [[Decision Log]], which holds content and reason.
 
-- [[Decision Log#2026-12-09 Rule changes, registers and usage tests]]
-- [[Decision Log#2026-11-15 Rule sources aligned for the 1.0.0 release]]
-- [[Decision Log#2026-11-10 Curation as the closing step of a session]]
-- [[Decision Log#2026-09-20 Research context across repositories]]
-- [[Decision Log#2026-09-19 Personal research persona initialisation]]
-- [[Decision Log#2026-09-19 Skill evaluation and bounded execution]]
-- [[Decision Log#2026-09-19 Propagation after change]]
-- [[Decision Log#2026-09-19 Pointers need a target]]
+No decision recorded yet.

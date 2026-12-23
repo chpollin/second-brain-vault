@@ -45,3 +45,9 @@ def test_no_email_address_in_example_or_explorer_data():
         if match:
             found.append((path.name, match.group(0)))
     assert found == []
+
+
+def test_no_dhcraft_mark_is_served():
+    """The logo is excluded from reuse, and the Pages workflow of a clone would publish it."""
+    assert not [path.name for path in DOCS.rglob("*") if "dhcraft-mark" in path.name]
+    assert not [path.name for path, text in served_texts() if "dhcraft-mark" in text]
