@@ -33,7 +33,7 @@ export const PAGE_DE = {
   "reuse.s2": "Die Commit-Prüfung einschalten.",
   "reuse.s3": "Den Ordner in Obsidian als Vault öffnen und den Agenten dort starten.",
   "reuse.s4": "Gebiet, Projekt und CLAUDE.md anpassen, wie das README beschreibt.",
-  "example.title": "Ein Fotoarchiv in sieben Prompts",
+  "example.title": "Beispiel: ein Vault für ein Fotoarchiv",
   "example.text": "Die Prompts laufen im Klon aus Nachnutzen auf den erfundenen Quellen eines Fotoarchivs in docs/example, dessen Notizen die Referenz sind.",
   "example.s1.name": "Orientieren",
   "example.s1.prompt": "Lies HOME und CLAUDE und sag mir in zehn Zeilen, wie dieser Vault organisiert ist.",
