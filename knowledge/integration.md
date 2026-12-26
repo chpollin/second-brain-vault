@@ -30,9 +30,9 @@ The public [persona template](../Vault%20Operations/Templates/Template%20Researc
 
 The public site pairs the method page with a read-only visual decision view (`docs/explorer.html`) built over the synthetic example notes. Its [design](design.md#knowledge-explorer) focuses on one curated visual argument with original evidence at the selected object, following the distinction between a structural finding, a maintenance candidate and a semantic hypothesis drawn from earlier graph-visualization work. The broader generic note browser was retired on 2026-12-26 after operator review, while the underlying example notes remain readable directly in the repository.
 
-The data boundary is `docs/example/`. Any personal vault, private exports and sibling repositories stay outside the public data pipeline. A literal wikilink carries its source location and direction. Reading that passage establishes its local meaning. A graph component or isolated note establishes a structural property whose usefulness for maintenance requires human interpretation.
+The data boundary is `docs/example/`. Any personal vault, private exports and sibling repositories stay outside the public data pipeline. `scripts/build_explorer.py` resolves only the curated decision-view passages into `docs/explorer.json` with exact frontmatter-inclusive line numbers and GitHub source links.
 
-Explicit relation vocabularies or application profiles remain optional later extensions when a concrete task warrants them. The literal-link payload introduces no mandatory ontology, embedding model or automatic acceptance of relations.
+Explicit relation vocabularies or application profiles remain optional later extensions when a concrete task warrants them. The manifest introduces no mandatory ontology, embedding model or automatic acceptance of relations.
 
 ## Maintenance and distribution
 

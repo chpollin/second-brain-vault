@@ -26,7 +26,7 @@ def served_texts():
 def test_no_knowledge_folder_is_served():
     assert not (DOCS / "knowledge").exists()
     data = json.loads((DOCS / "explorer.json").read_text(encoding="utf-8"))
-    assert not [node["id"] for node in data["nodes"] if node["id"].startswith("knowledge/")]
+    assert not [item["path"] for item in data["evidence"].values() if item["path"].startswith("knowledge/")]
 
 
 def test_no_private_trace_in_served_files():

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Build the synthetic knowledge explorer payload in the flat script pipeline.
+"""Build the verified evidence manifest for the synthetic decision view.
 
-Only docs/example Markdown enters docs/explorer.json. Literal directed wikilinks
-carry their original line and excerpt; topology never asserts semantic relations.
-The browser reads this deterministic artifact without accessing a personal vault.
-See knowledge/design.md for the explorer's interaction and interpretation limits.
-Run python scripts/build_explorer.py, or add --check to detect a stale artifact.
-The existing stdlib pipeline and frontmatter parser are retained deliberately.
+Only curated passages from docs/example/ enter docs/explorer.json. Each entry is
+resolved at build time with its exact frontmatter-inclusive line number, plain quote
+and rendered GitHub source URL, so a broken passage fails the build rather than the
+browser. Run python scripts/build_explorer.py, or add --check to detect a stale file.
 """
 
 from __future__ import annotations
@@ -16,192 +14,87 @@ import hashlib
 import json
 import re
 import sys
-import unicodedata
-from collections import defaultdict
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "docs" / "example"
 TARGET = ROOT / "docs" / "explorer.json"
-RE_LINK = re.compile(r"\[\[([^\]|#]*)(?:#([^\]|]*))?(?:\|([^\]]*))?\]\]")
+REPO_BLOB = "https://github.com/chpollin/second-brain-vault/blob/main/docs/"
+DECISION = "Data Management/Decision Image Master Format.md"
+RE_WIKILINK = re.compile(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]")
+
+SPECS: dict[str, tuple[str, str]] = {
+    "information": (DECISION, "An [[Archival Master]]"),
+    "format": (DECISION, "TIFF is openly documented"),
+    "scanner": ("Sources/Scan Protocol 2025.md", "- Output:"),
+    "master": (DECISION, "Archival masters of photographs"),
+    "copy": ("Data Management/Access Copy.md", "An access copy is"),
+    "alternative": (DECISION, "Keeping only high-quality"),
+    "scope": (DECISION, "The decision covers"),
+    "audio": (
+        "Projects/Project Overview Oral History Collection.md",
+        "- [[Decision Image Master Format]] was checked",
+    ),
+}
 
 
 def read_text(path: Path) -> str:
-    """Normalise line endings to LF so checksums and comparisons stay deterministic."""
+    """Normalise line endings to LF so line numbers and checksums stay deterministic."""
     return path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
 
 
-def parse_frontmatter(block: str) -> list[list[str]]:
-    """Flat subset of YAML: scalars, inline lists, folded scalars and block lists."""
-    fields: list[list[str]] = []
-    lines = block.split("\n")
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        i += 1
-        if not line.strip() or line.startswith(" ") or ":" not in line:
-            continue
-        key, value = line.split(":", 1)
-        value = value.strip()
-        items = []
-        while i < len(lines) and (lines[i].startswith("  ") or not lines[i].strip()):
-            follow = lines[i].strip()
-            i += 1
-            if follow.startswith("- "):
-                items.append(follow[2:].strip().strip("\"'"))
-            elif follow:
-                items.append(follow)
-        if value in (">", "|", ">-", "|-"):
-            value = " ".join(items)
-        elif items:
-            value = ", ".join(items)
-        fields.append([key.strip(), value])
-    return fields
-
-
-def split_frontmatter(text: str) -> tuple[list[list[str]], str]:
-    if not text.startswith("---\n"):
-        return [], text
-    end = text.find("\n---", 4)
-    if end == -1:
-        return [], text
-    return parse_frontmatter(text[4:end]), text[end + 4 :]
-
-
-def normalize_search(text: str) -> str:
-    text = text.lower().translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"}))
-    return "".join(char for char in unicodedata.normalize("NFD", text) if not unicodedata.combining(char))
-
-
-def _mask_nonlinks(text: str) -> str:
-    """Keep offsets intact while ignoring frontmatter, comments and code examples."""
-    masked = text
-    if text.startswith("---\n"):
-        end = text.find("\n---", 4)
-        if end < 0:
-            raise ValueError("Unclosed frontmatter")
-        masked = re.sub(r"[^\n]", " ", text[: end + 4]) + text[end + 4 :]
-    patterns = (r"<!--.*?-->", r"(?m)^\s*(`{3,}|~{3,})[^\n]*\n.*?^\s*\1\s*$", r"(`+)[^`\n]*?\1")
-    for pattern in patterns:
-        masked = re.sub(pattern, lambda match: re.sub(r"[^\n]", " ", match[0]), masked, flags=re.S)
-    return masked
-
-
-def _resolve(target: str, source: str, ids: set[str], stems: dict[str, list[str]]) -> tuple[str, str]:
-    target = target.strip().removesuffix(".md")
-    if not target:
-        return source, ""
-    candidates = [target + ".md", "example/" + target + ".md"]
-    for candidate in candidates:
-        if candidate in ids:
-            return candidate, ""
-    matches = stems.get(target, [])
-    if len(matches) == 1:
-        return matches[0], ""
-    if matches:
-        return "", "ambiguous"
-    if target in {"HOME", "ACTIVE-WORK", "VAULT-OPERATIONS", "TAG-TAXONOMY", "CLAUDE", "AGENTS"}:
-        return "", "outside-example"
-    return "", "missing"
-
-
-def _components(ids: set[str], links: list[dict]) -> list[list[str]]:
-    adjacent = {node: set() for node in ids}
-    for link in links:
-        adjacent[link["source"]].add(link["target"])
-        adjacent[link["target"]].add(link["source"])
-    remaining = set(ids)
-    components = []
-    while remaining:
-        pending = [min(remaining)]
-        found = set()
-        while pending:
-            node = pending.pop()
-            if node not in found:
-                found.add(node)
-                pending.extend(sorted(adjacent[node] - found))
-        components.append(sorted(found))
-        remaining -= found
-    return sorted(components, key=lambda component: (-len(component), component[0]))
+def plain_quote(line: str) -> str:
+    stripped = re.sub(r"^[-*]\s+", "", line.strip())
+    return RE_WIKILINK.sub(lambda m: m.group(2) or m.group(1), stripped)
 
 
 def build(example: Path = EXAMPLE) -> dict:
-    """Collect every input error before refusing to publish a partial dataset."""
-    paths = sorted(example.rglob("*.md"))
-    if not paths:
-        raise FileNotFoundError(f"No example Markdown in {example}; restore docs/example first")
-    nodes = []
-    texts = {}
-    errors = []
-    digest = hashlib.sha256()
-    for path in paths:
-        rel = "example/" + path.relative_to(example).as_posix()
-        try:
-            text = read_text(path)
-            fields, body = split_frontmatter(text)
-            _mask_nonlinks(text)
-            metadata = dict(fields)
-            nodes.append(
-                {
-                    "id": rel,
-                    "path": rel,
-                    "title": path.stem,
-                    "domain": path.relative_to(example).parts[0],
-                    "type": metadata.get("type", ""),
-                    "status": metadata.get("status", ""),
-                    "body": body.strip(),
-                    "search": normalize_search(path.stem + " " + rel + " " + body),
-                }
-            )
-            texts[rel] = text
-            digest.update(rel.encode("utf-8") + b"\0" + text.encode("utf-8") + b"\0")
-        except (OSError, UnicodeError, ValueError) as error:
-            errors.append({"path": rel, "error": str(error)})
+    """Resolve every curated evidence passage and refuse to emit a partial manifest."""
+    if not example.is_dir():
+        raise FileNotFoundError(f"Example directory missing: {example}")
+    cache: dict[str, str] = {}
+    evidence: dict[str, dict] = {}
+    errors: list[dict[str, str]] = []
+    for key, (rel_path, prefix) in SPECS.items():
+        source_path = example / rel_path
+        if rel_path not in cache:
+            try:
+                cache[rel_path] = read_text(source_path)
+            except (OSError, UnicodeError) as err:
+                errors.append({"key": key, "path": rel_path, "error": str(err)})
+                continue
+        lines = cache[rel_path].split("\n")
+        index = next((i for i, line in enumerate(lines) if prefix in line), -1)
+        if index < 0:
+            errors.append({"key": key, "path": rel_path, "error": f"prefix not found: {prefix}"})
+            continue
+        doc_rel = "example/" + rel_path
+        evidence[key] = {
+            "path": doc_rel,
+            "title": source_path.stem,
+            "url": REPO_BLOB + quote(doc_rel, safe="/"),
+            "line": index + 1,
+            "quote": plain_quote(lines[index]),
+        }
     if errors:
-        raise ValueError("Example input errors: " + json.dumps(errors, ensure_ascii=False))
-    ids = set(texts)
-    stems = defaultdict(list)
-    for node in nodes:
-        stems[node["title"]].append(node["id"])
-    linked = defaultdict(list)
-    unresolved = defaultdict(list)
-    for source, text in texts.items():
-        original_lines = text.splitlines()
-        for match in RE_LINK.finditer(_mask_nonlinks(text)):
-            target, reason = _resolve(match[1], source, ids, stems)
-            line = text.count("\n", 0, match.start()) + 1
-            occurrence = {
-                "line": line,
-                "excerpt": original_lines[line - 1].strip(),
-                "raw": text[match.start() : match.end()],
-            }
-            if target:
-                linked[(source, target)].append(occurrence)
-            else:
-                unresolved[(source, match[1].strip(), reason)].append(occurrence)
-    links = [
-        {"source": source, "target": target, "occurrences": occurrences}
-        for (source, target), occurrences in sorted(linked.items())
-    ]
-    missing = [
-        {"source": source, "target": target, "reason": reason, "occurrences": occurrences}
-        for (source, target, reason), occurrences in sorted(unresolved.items())
-    ]
+        raise ValueError("Evidence manifest errors: " + json.dumps(errors, ensure_ascii=False))
+    digest = hashlib.sha256()
+    for rel_path in sorted(cache):
+        payload = ("example/" + rel_path).encode("utf-8") + b"\0" + cache[rel_path].encode("utf-8") + b"\0"
+        digest.update(payload)
     return {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "provenance": {
             "synthetic": True,
             "source": "docs/example/",
             "method": (
-                "Literal directed wikilinks; connected components ignore direction. "
+                "Curated evidence passages resolved and verified at build time from docs/example/. "
                 "No inferred semantic relations."
             ),
             "sourceChecksum": digest.hexdigest(),
         },
-        "nodes": nodes,
-        "links": links,
-        "unresolved": missing,
-        "components": _components(ids, links),
+        "evidence": evidence,
     }
 
 
@@ -219,7 +112,7 @@ def main() -> int:
             temporary = TARGET.with_suffix(".json.tmp")
             temporary.write_text(content, encoding="utf-8", newline="\n")
             temporary.replace(TARGET)
-            print("OK: built docs/explorer.json from synthetic example notes")
+            print("OK: built docs/explorer.json evidence manifest from synthetic example notes")
     except (OSError, ValueError) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 1

@@ -1,8 +1,8 @@
 ---
-type: knowledge
+type: vault-organisation
 created: 2026-11-04
+updated: 2026-12-26
 tags: [moc, data-management]
-status: draft
 ---
 
 # Data Management MOC

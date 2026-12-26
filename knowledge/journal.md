@@ -6,10 +6,14 @@
 - Curate [knowledge/paper.md](paper.md) into the owner's personal vault from a vault session, verify that no substance is lost, then remove `knowledge/paper.md` and its references in `docs/index.html`, `docs/content.js`, `README.md` and `knowledge/`. Until then, public links on the method page and README point to Section 5, which still describes removed explorer and demo features. Source: operator decision and independent review of 2026-12-26. Target: a vault session, followed by cleanup here.
 - Confirm whether the upstream brand-assets licence decision for `docs/assets/dhcraft/` is closed (entry of 2026-11-10), because public files declare MIT unconditionally while this open point remains open. Target: the operator.
 - Accept the method page and the decision view, and judge their value in real knowledge work (entries of 2026-11-08 and 2026-11-10). Target: the operator.
-- Decide whether the illustrative notes in `docs/example/` should be expanded to full template-conforming concept-note and MOC structure (matching `scripts/check_vault.py`), or stay as compact illustration notes as now stated in `knowledge/design.md`. Source: independent review of 2026-12-26. Target: the operator.
-- Decide whether `scripts/build_explorer.py` keeps producing the full link/component JSON payload as a standalone data export, or narrows to a minimal build-time evidence manifest for `docs/decision.js`. Source: independent review of 2026-12-26. Target: the operator.
 - Decide whether control documents and active conventions stay `status: draft` to signal adaptability to cloners, or move to `complete` or `reviewed` for `1.0.0`. Source: independent review of 2026-12-26. Target: the operator.
 - A skill for building a vault's structure from the owner's sketch and a convention for source intake were proposed on 2026-11-04 and not decided. Target: the operator.
+
+## 2026-12-26 Example notes aligned and decision view narrowed to build-time manifest
+
+- Trigger: operator approval of the two open recommendations from the 2026-12-26 independent review.
+- Changed: expanded all fifteen concept notes under `docs/example/` to carry `## Summary`, `## Sources` and `## Related`, set `Decision Image Master Format.md` to `type: knowledge` and the three MOCs (`Data Management MOC.md`, `Literature MOC.md`, `Working Methods MOC.md`) to `type: vault-organisation`; replaced the graph-and-search payload in `scripts/build_explorer.py` with a build-time-verified evidence manifest (`schemaVersion: 2`) holding exact frontmatter-inclusive line numbers, plain quotes and GitHub URLs for the eight objects of `docs/explorer.html`; simplified `docs/decision.js` to load only `explorer.json` in one fetch; updated `tests/test_explorer.py`, `tests/test_site_privacy.py`, `tests/test_page_text.mjs`, `knowledge/specification.md`, `knowledge/design.md`, `knowledge/integration.md` and `CHANGELOG.md`.
+- Evidence: `python scripts/build_explorer.py`, `python scripts/build_explorer.py --check`, `python scripts/check_vault.py` (`hard: 0`, `measured: 0`), `python -m pytest -q`, `node --test tests/test_page_text.mjs`, `node --check` on all page scripts and GitHub Actions Pages workflow (including Ruff).
 
 ## 2026-12-26 Promptotyping curation and independent review
 

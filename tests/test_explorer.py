@@ -1,77 +1,38 @@
-"""Evidence and publication-boundary checks for the synthetic explorer."""
+"""Evidence and build-time verification checks for the synthetic decision view."""
 
 from pathlib import Path
 
 import pytest
-from build_explorer import build, normalize_search
+from build_explorer import SPECS, build, read_text
 
 EXAMPLE = Path(__file__).resolve().parent.parent / "docs" / "example"
 
 
-def test_real_example_relation_retains_original_passage() -> None:
+def test_evidence_manifest_retains_exact_lines_and_quotes() -> None:
     data = build()
-    source = "example/Data Management/Decision Image Master Format.md"
-    target = "example/Data Management/Archival Master.md"
-    link = next(link for link in data["links"] if (link["source"], link["target"]) == (source, target))
-    occurrence = link["occurrences"][0]
-    lines = (
-        (EXAMPLE / "Data Management/Decision Image Master Format.md").read_text(encoding="utf-8").splitlines()
-    )
-    assert occurrence["excerpt"] == lines[occurrence["line"] - 1].strip()
-    assert occurrence["raw"] == "[[Archival Master]]"
-    assert "full information of the scan" in occurrence["excerpt"]
-    assert {node["id"] for node in data["nodes"]} == {
-        "example/" + path.relative_to(EXAMPLE).as_posix() for path in EXAMPLE.rglob("*.md")
-    }
+    assert data["schemaVersion"] == 2
     assert data["provenance"]["synthetic"] is True
-    assert [(item["target"], item["reason"]) for item in data["unresolved"]] == [
-        ("ACTIVE-WORK", "outside-example")
-    ]
+    assert set(data["evidence"]) == set(SPECS)
+    for key, (rel_path, _) in SPECS.items():
+        entry = data["evidence"][key]
+        lines = read_text(EXAMPLE / rel_path).split("\n")
+        assert 1 <= entry["line"] <= len(lines)
+        assert entry["path"] == "example/" + rel_path
+        assert entry["url"].startswith(
+            "https://github.com/chpollin/second-brain-vault/blob/main/docs/example/"
+        )
+        assert entry["quote"]
+    assert "full information of the scan" in data["evidence"]["information"]["quote"]
 
 
-def test_deterministic_payload_and_components_partition_notes() -> None:
-    first = build()
-    assert first == build()
-    assert sorted(node for component in first["components"] for node in component) == sorted(
-        node["id"] for node in first["nodes"]
+def test_deterministic_manifest() -> None:
+    assert build() == build()
+
+
+def test_missing_evidence_passage_fails_build(tmp_path: Path) -> None:
+    (tmp_path / "Data Management").mkdir(parents=True)
+    (tmp_path / "Data Management" / "Decision Image Master Format.md").write_text(
+        "# Decision Image Master Format\n", encoding="utf-8"
     )
-
-
-def test_parser_handles_links_without_turning_code_into_evidence(tmp_path: Path) -> None:
-    """Inline corpus exercises syntax absent from the real example, not a mock dataset."""
-    (tmp_path / "A.md").write_text(
-        "---\ntype: concept\n---\n# A\n[[B#Grounds|evidence]] and [[B]]\n"
-        "`[[Missing inline]]`\n```md\n[[Missing fenced]]\n```\n"
-        "~~~md\n[[Missing tilde]]\n~~~\n<!-- [[Missing comment]] -->\n"
-        "[[Missing real]]\n[[#A]]\n",
-        encoding="utf-8",
-    )
-    (tmp_path / "B.md").write_text("# B\n", encoding="utf-8")
-    data = build(tmp_path)
-    edge = next(link for link in data["links"] if link["target"] == "example/B.md")
-    assert [item["raw"] for item in edge["occurrences"]] == ["[[B#Grounds|evidence]]", "[[B]]"]
-    assert [item["line"] for item in edge["occurrences"]] == [5, 5]
-    assert [item["target"] for item in data["unresolved"]] == ["Missing real"]
-    assert any(link["source"] == link["target"] for link in data["links"])
-
-
-def test_ambiguous_basename_is_unresolved(tmp_path: Path) -> None:
-    """Duplicate note names are a boundary case absent from the real example."""
-    for folder in ("One", "Two"):
-        (tmp_path / folder).mkdir()
-        (tmp_path / folder / "B.md").write_text("# B", encoding="utf-8")
-    (tmp_path / "A.md").write_text("# A\n[[B]] and [[One/B]]", encoding="utf-8")
-    data = build(tmp_path)
-    assert data["unresolved"][0]["reason"] == "ambiguous"
-    assert data["links"][0]["target"] == "example/One/B.md"
-
-
-def test_bad_input_refuses_partial_output(tmp_path: Path) -> None:
-    (tmp_path / "Bad.md").write_text("---\nunclosed", encoding="utf-8")
-    (tmp_path / "Good.md").write_text("# Good", encoding="utf-8")
-    with pytest.raises(ValueError, match="Bad.md"):
+    with pytest.raises(ValueError, match="Evidence manifest errors"):
         build(tmp_path)
-
-
-def test_search_normalization() -> None:
-    assert normalize_search("ÜBER Straße und Café") == "ueber strasse und cafe"

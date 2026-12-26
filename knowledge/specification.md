@@ -34,7 +34,7 @@ Skills are executable procedures when an agent reads and follows them. A skill f
 
 ## Explorer requirements
 
-`scripts/build_explorer.py` reads only `docs/example/` and builds the deterministic payload `docs/explorer.json` with note metadata, literal directed references, unresolved references with their reason and connected components. After the secondary note browser was retired on 2026-12-26, `docs/explorer.html` (`docs/decision.js`) consumes the note titles and existence checks from `docs/explorer.json` and fetches the four curated source notes to display exact frontmatter-inclusive evidence lines in place; the remaining graph fields in `docs/explorer.json` stay available as a machine-readable synthetic export until a narrower manifest is decided. The interface follows the [task and interaction contract](design.md#knowledge-explorer), and the [review tasks](evaluation.md#knowledge-explorer-review) keep observed usability separate from technical correctness and operator acceptance.
+`scripts/build_explorer.py` reads only `docs/example/` and builds the deterministic evidence manifest `docs/explorer.json` (`schemaVersion: 2`). Every curated passage of the decision view is resolved and verified at build time with its exact frontmatter-inclusive line number, plain quote and rendered GitHub URL, so a broken passage fails the build rather than the browser. `docs/explorer.html` (`docs/decision.js`) loads that single manifest without fetching raw Markdown files at runtime. The interface follows the [task and interaction contract](design.md#knowledge-explorer), and the [review tasks](evaluation.md#knowledge-explorer-review) keep observed usability separate from technical correctness and operator acceptance.
 
 ## Versions
 

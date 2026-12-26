@@ -44,14 +44,14 @@ test("every marked element in explorer.html has a German entry in decision.js", 
   assert.equal(Object.values(decisionDe).some((value) => value.includes("·")), false);
 });
 
-test("every curated evidence selector in decision.js resolves to a line in docs/example", () => {
-  const decisionMatch = decisionJs.match(/const decision = '([^']+)';/);
-  const specsMatch = decisionJs.match(/const specs = (\{[\s\S]*?\n\});/);
-  assert.ok(decisionMatch && specsMatch, "decision path and specs must be present");
-  const specs = new Function("decision", `return ${specsMatch[1]};`)(decisionMatch[1]);
-  for (const [key, [relPath, prefix]] of Object.entries(specs)) {
-    const text = readFileSync(new URL(`../docs/${relPath}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
-    const found = text.split("\n").some((line) => line.includes(prefix));
-    assert.ok(found, `decision.js spec '${key}' prefix not found in docs/${relPath}: ${prefix}`);
+test("every data-key object in explorer.html exists in the built docs/explorer.json manifest", () => {
+  const manifest = JSON.parse(readFileSync(new URL("../docs/explorer.json", import.meta.url), "utf8"));
+  assert.equal(manifest.schemaVersion, 2);
+  const htmlKeys = [...explorerHtml.matchAll(/data-key="([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(htmlKeys.length > 0);
+  for (const key of htmlKeys) {
+    const entry = manifest.evidence[key];
+    assert.ok(entry, `missing manifest entry for data-key='${key}'`);
+    assert.ok(entry.quote && entry.line > 0 && entry.url.startsWith("https://github.com/"));
   }
 });

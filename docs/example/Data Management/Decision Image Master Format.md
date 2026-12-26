@@ -1,6 +1,7 @@
 ---
-type: concept
+type: knowledge
 created: 2026-11-04
+updated: 2026-12-26
 tags: [knowledge, data-management]
 status: draft
 ---
@@ -27,5 +28,6 @@ The decision covers still images from the photo archive. Audio, video and text n
 
 ## Related
 
+- [[Data Management MOC]]
 - [[Project Overview Photo Archive]], where the decision was made
 - [[Decision Record]], the form of this note
