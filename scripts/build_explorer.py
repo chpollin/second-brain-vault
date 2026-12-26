@@ -20,11 +20,52 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
-from build_site import RE_LINK, read_text, split_frontmatter
-
 ROOT = Path(__file__).resolve().parent.parent
 EXAMPLE = ROOT / "docs" / "example"
 TARGET = ROOT / "docs" / "explorer.json"
+RE_LINK = re.compile(r"\[\[([^\]|#]*)(?:#([^\]|]*))?(?:\|([^\]]*))?\]\]")
+
+
+def read_text(path: Path) -> str:
+    """Normalise line endings to LF so checksums and comparisons stay deterministic."""
+    return path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+
+
+def parse_frontmatter(block: str) -> list[list[str]]:
+    """Flat subset of YAML: scalars, inline lists, folded scalars and block lists."""
+    fields: list[list[str]] = []
+    lines = block.split("\n")
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if not line.strip() or line.startswith(" ") or ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        value = value.strip()
+        items = []
+        while i < len(lines) and (lines[i].startswith("  ") or not lines[i].strip()):
+            follow = lines[i].strip()
+            i += 1
+            if follow.startswith("- "):
+                items.append(follow[2:].strip().strip("\"'"))
+            elif follow:
+                items.append(follow)
+        if value in (">", "|", ">-", "|-"):
+            value = " ".join(items)
+        elif items:
+            value = ", ".join(items)
+        fields.append([key.strip(), value])
+    return fields
+
+
+def split_frontmatter(text: str) -> tuple[list[list[str]], str]:
+    if not text.startswith("---\n"):
+        return [], text
+    end = text.find("\n---", 4)
+    if end == -1:
+        return [], text
+    return parse_frontmatter(text[4:end]), text[end + 4 :]
 
 
 def normalize_search(text: str) -> str:
@@ -172,7 +213,7 @@ def main() -> int:
         content = json.dumps(build(), ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if not TARGET.exists() or read_text(TARGET) != content:
-                print("FEHLER: docs/explorer.json is stale; run scripts/build_explorer.py", file=sys.stderr)
+                print("ERROR: docs/explorer.json is stale; run scripts/build_explorer.py", file=sys.stderr)
                 return 1
         else:
             temporary = TARGET.with_suffix(".json.tmp")
@@ -180,7 +221,7 @@ def main() -> int:
             temporary.replace(TARGET)
             print("OK: built docs/explorer.json from synthetic example notes")
     except (OSError, ValueError) as error:
-        print(f"FEHLER: {error}", file=sys.stderr)
+        print(f"ERROR: {error}", file=sys.stderr)
         return 1
     return 0
 

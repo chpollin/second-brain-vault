@@ -29,11 +29,11 @@ RELATION_TEXT = (
 def render() -> str:
     text = SOURCE.read_text(encoding="utf-8")
     if text.count("\n# CLAUDE\n") != 1:
-        raise SystemExit("CLAUDE.md must carry exactly one first heading '# CLAUDE'")
+        raise ValueError("CLAUDE.md must carry exactly one first heading '# CLAUDE'")
     paragraphs = text.split("\n\n")
     hits = [i for i, p in enumerate(paragraphs) if p.startswith(RELATION_MARK)]
     if len(hits) != 1:
-        raise SystemExit("CLAUDE.md must carry exactly one paragraph that starts with: " + RELATION_MARK)
+        raise ValueError("CLAUDE.md must carry exactly one paragraph that starts with: " + RELATION_MARK)
     paragraphs[hits[0]] = RELATION_TEXT
     return (
         "\n\n".join(paragraphs)
@@ -49,7 +49,11 @@ def is_current() -> bool:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate AGENTS.md from CLAUDE.md.")
     parser.add_argument("--check", action="store_true", help="exit 1 when AGENTS.md is stale, write nothing")
-    if parser.parse_args().check:
-        sys.exit(0 if is_current() else 1)
-    TARGET.write_text(render(), encoding="utf-8", newline="\n")
+    try:
+        if parser.parse_args().check:
+            sys.exit(0 if is_current() else 1)
+        TARGET.write_text(render(), encoding="utf-8", newline="\n")
+    except (OSError, UnicodeDecodeError, ValueError) as err:
+        print(f"configuration error: {err}", file=sys.stderr)
+        sys.exit(2)
     print("AGENTS.md written")

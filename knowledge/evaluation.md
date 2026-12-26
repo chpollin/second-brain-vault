@@ -40,7 +40,7 @@ A comparison of note context may contrast a starting note with the same note plu
 
 The [knowledge explorer](design.md#knowledge-explorer) begins with synthetic data. Its technical and interface checks belong to development evidence. A completed example task establishes only the observed behaviour on that example.
 
-In the focused image-format view, ask a reader to explain the TIFF grounds, identify JPEG as a regenerable access copy and recognise why audio needs its own decision. Ask which visible relationship and source passage supports each explanation. The broader browser at `docs/notes.html` retains separate maintenance tasks, including what an isolated note or unresolved reference establishes and what must be read before changing anything. Preserve navigation failures, mistaken interpretations and the operator's proposed corrections.
+In the focused image-format view, ask a reader to explain the TIFF grounds, identify JPEG as a regenerable access copy and recognise why audio needs its own decision. Ask which visible relationship and source passage supports each explanation. Preserve navigation failures, mistaken interpretations and the operator's proposed corrections.
 
 Review whether the visualization helps the reader find evidence and a constructive next reading or revision action. Keep the reader's understanding, their judgement of usefulness and the correctness of the underlying references separate. Compare against a simpler list-and-text route only when an actual comparison is commissioned under the controls above. Example-data review supplies no result about a private vault or a general effect on research.
 

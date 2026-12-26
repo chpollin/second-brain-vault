@@ -1,9 +1,19 @@
 // One curated argument, grounded in the synthetic source files. No relation inference.
 const root = document.querySelector('#argument');
-// The page is authored in English; ?lang=de swaps the authored strings. Source passages stay English.
-const de = new URLSearchParams(location.search).get('lang') === 'de';
+const LANG_KEY = 'second-brain-vault-lang';
+const THEME_KEY = 'second-brain-vault-theme';
+function stored(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function store(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+// The page is authored in English; ?lang=de or a stored language swaps the authored strings. Source passages stay English.
+const askedLang = new URLSearchParams(location.search).get('lang');
+const lang = askedLang === 'de' || askedLang === 'en' ? askedLang : stored(LANG_KEY) === 'de' ? 'de' : 'en';
+const de = lang === 'de';
 const DE = {
-  skip:'Zur Entscheidung', 'nav.method':'Methode', 'nav.notes':'Notizen', title:'Warum TIFF?', subtitle:'Bildformat-Entscheidung im Fotoarchiv',
+  skip:'Zur Entscheidung', 'nav.method':'Methode', title:'Warum TIFF?', subtitle:'Bildformat-Entscheidung im Fotoarchiv',
   argument:'Gründe, Entscheidung, Ableitung und Geltungsgrenze', grounds:'Gründe', information:'Information erhalten', format:'Offen dokumentiert',
   scanner:'Scanner liefert TIFF', ground:'begründen', master:'Archivmaster', 'master.do':'unverändert bewahren', copy:'Nutzungskopie',
   'copy.do':'ansehen und teilen', alternative:'Nur JPEG behalten', rejected:'verworfen', scope:'Geltungsbereich', photo:'Gilt für Fotos',
@@ -11,12 +21,44 @@ const DE = {
   derive:'ableiten', error:'Die Belege konnten nicht geladen werden.', 'error.link':'Entscheidungsnotiz öffnen', imprint:'Impressum:'
 };
 const t = de ? {derive:'ableiten', evidence:'Originalbeleg', line:'Original, Zeile'} : {derive:'derive', evidence:'Original evidence', line:'Original, line'};
+document.documentElement.lang = lang;
 if (de) {
-  document.documentElement.lang = 'de';
   document.title = 'Warum TIFF? Second Brain Vault';
   document.querySelectorAll('[data-t]').forEach(node => { node.textContent = DE[node.dataset.t]; });
   document.querySelectorAll('[data-t-label]').forEach(node => node.setAttribute('aria-label', DE[node.dataset.tLabel]));
   document.querySelectorAll('[data-href]').forEach(node => { node.href = node.dataset.href + '?lang=de'; });
+}
+const other = de ? 'en' : 'de';
+const langLink = document.getElementById('lang-switch');
+if (langLink) {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', other);
+  langLink.href = url.search + url.hash;
+  langLink.hreflang = other;
+  langLink.lang = other;
+  langLink.textContent = other.toUpperCase();
+  langLink.setAttribute('aria-label', other === 'de' ? 'Seite auf Deutsch anzeigen' : 'Show this page in English');
+  langLink.hidden = false;
+  langLink.addEventListener('click', () => store(LANG_KEY, other));
+}
+const toggle = document.getElementById('theme-toggle');
+if (toggle) {
+  const docRoot = document.documentElement;
+  const labelToggle = () => {
+    const dark = docRoot.getAttribute('data-theme') === 'dark';
+    const words = de ? ['Zum hellen Farbschema wechseln', 'Zum dunklen Farbschema wechseln'] : ['Switch to the light theme', 'Switch to the dark theme'];
+    const text = dark ? words[0] : words[1];
+    toggle.querySelector('.visually-hidden').textContent = text;
+    toggle.title = text;
+  };
+  toggle.hidden = false;
+  labelToggle();
+  toggle.addEventListener('click', () => {
+    const next = docRoot.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    docRoot.setAttribute('data-theme', next);
+    store(THEME_KEY, next);
+    labelToggle();
+  });
 }
 const decision = 'example/Data Management/Decision Image Master Format.md';
 const specs = {
@@ -72,6 +114,11 @@ function render(key) {
     const button=object.querySelector('button');button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls','selected-evidence');
   }
   requestAnimationFrame(draw);
+  if (langLink) {
+    const u = new URL(location.href);
+    u.searchParams.set('lang', other);
+    langLink.href = u.search + u.hash;
+  }
 }
 function select(key) { if(ready)location.hash=active===key?'':key; }
 for(const button of root.querySelectorAll('button')) {

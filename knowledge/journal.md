@@ -2,15 +2,19 @@
 
 ## Open
 
-- Tag 1.0.0 once the operator has accepted the release state. `CHANGELOG.md` and `CITATION.cff` date the release 2026-11-15, the day the state was prepared, and change if the tag is set on another day. Source: release audit of 2026-11-15. Target: the operator.
+- Tag 1.0.0 once the operator has accepted the release state in Obsidian and in a real agent session. `CHANGELOG.md` and `CITATION.cff` date the consolidated release 2026-12-26 and change if the tag is set on another day. Source: review and cleanup of 2026-12-26. Target: the operator.
+- Curate [knowledge/paper.md](paper.md) into the owner's personal vault from a vault session, verify that no substance is lost, then remove `knowledge/paper.md` and its references in `docs/index.html`, `docs/content.js`, `README.md` and `knowledge/`. Source: operator decision of 2026-12-26. Target: a vault session, followed by cleanup here.
 - The licence of the shared DHCraft files under `docs/assets/dhcraft/` waits on the brand-assets decision (entry of 2026-11-10). Target: the operator.
-- Decide whether the author-internal references in `knowledge/` (private repositories, the source project's documents, the manuscript project) ship with the template. Target: the operator.
-- Accept the method page and the knowledge explorer, and judge their value in real knowledge work (entries of 2026-11-08 and 2026-11-10). Target: the operator.
-- Decide whether the note browser `docs/notes.html` is removed. The owner called it a bad interface on 2026-12-23, after rejecting its first version as too text-heavy on 2026-11-08. The density check of the owner's work interface fails it at both viewports, in the wide one with seven headings on three levels against limits of four and two. The session recommends removal together with `explorer.js`, `explorer.css`, `explorer-route.js` and its test, `markdown.js` and its test and the link in the header of the decision view, after checking that nothing else uses them. The decision view stays. Target: the owner.
-- Remove `scripts/build_site.py` together with `tests/test_build_site.py`, which only keep the in-memory file model for the task-trace tests (entry of 2026-11-11). The README's section Start smaller names that test. Target: the operator.
-- Section 5 of the [manuscript](paper.md) still names the explorer and a work-and-knowledge demo as the public implementation, an editorial decision (entry of 2026-11-05). Target: the author.
-- Recheck the remaining review points of 2026-11-10 against the current pages. Title and description stay English on `?lang=de`, copy buttons share one accessible name, graph labels in the note browser are small at medium widths, the reading panel is not modal on phones. Only the first was confirmed on 2026-11-15, because `page.js` sets no German title.
+- Accept the method page and the decision view, and judge their value in real knowledge work (entries of 2026-11-08 and 2026-11-10). Target: the operator.
 - A skill for building a vault's structure from the owner's sketch and a convention for source intake were proposed on 2026-11-04 and not decided. Target: the operator.
+
+## 2026-12-26 Note browser and retired builder removed, checks hardened and docs generalized
+
+On the operator's decisions of 2026-12-26, the secondary note browser (`docs/notes.html`, `docs/explorer.js`, `docs/explorer.css`, `docs/explorer-route.js`, `docs/markdown.js` and its two Node tests) was removed, leaving the method page and the focused decision view (`docs/explorer.html`). `scripts/build_site.py` and `tests/test_build_site.py` were removed after moving the three shared Markdown helpers into `scripts/build_explorer.py` (with English error prefixes) and preserving skill, mode, `Reads`-path and anchor verification as a dedicated test in `tests/test_check_vault.py`. Stale ignored outputs (`docs/data.json`, `docs/graph.json`) and their `.gitignore` lines were removed.
+
+Technical hardening updated `scripts/render_agents_md.py` to raise `ValueError` (mapped to exit code 2 in `check_vault.py`) and removed the self-referential wording in `CLAUDE.md` so regenerated `AGENTS.md` stays consistent. `scripts/check_vault.py` now ignores headings inside code blocks, reports duplicate filename stems and ambiguous wikilinks as measured findings, and checks the skill register in `VAULT-OPERATIONS.md` in both directions. `docs/index.html` and `docs/page.js` translate `<title>` and `<meta name="description">` on `?lang=de` and give every copy button a distinct `aria-label` from its caption without modifying `docs/assets/dhcraft/dhcraft-copy.js`. `docs/explorer.html` and `docs/decision.js` gained language and theme controls aligned with `index.html`.
+
+Private repository names in `knowledge/integration.md`, `knowledge/project.md` and `knowledge/design.md` were replaced by neutral functional descriptions, outdated references in `knowledge/project.md` and `knowledge/skill-evaluation.md` were corrected, and `CHANGELOG.md` and `CITATION.cff` were consolidated onto a single un-tagged `1.0.0` dated `2026-12-26`. `knowledge/paper.md` remains intact until a vault session curates its content into the personal vault.
 
 ## 2026-12-23 Template made neutral for people who clone it
 

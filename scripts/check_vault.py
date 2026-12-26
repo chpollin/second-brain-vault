@@ -128,22 +128,36 @@ def collect(fixtures: bool) -> dict[str, Path]:
 
 
 def anchors(body: str) -> set[str]:
-    found = {h.strip() for h in re.findall(r"^#{1,6}\s+(.+?)\s*$", body, re.M)}
-    return found | {"^" + b for b in re.findall(r"^\^([\w-]+)\s*$", body, re.M)}
+    plain = RE_CODE.sub("", body)
+    found = {h.strip() for h in re.findall(r"^#{1,6}\s+(.+?)\s*$", plain, re.M)}
+    return found | {"^" + b for b in re.findall(r"^\^([\w-]+)\s*$", plain, re.M)}
 
 
 def registers() -> list[tuple[str, str]]:
     """A skill or convention that exists on disk must stand in the document that enumerates it,
-    otherwise an agent never learns that it exists."""
+    and the skill register must not keep entries whose skill directory was removed."""
     found = []
     for name in ("VAULT-OPERATIONS.md", "CLAUDE.md"):
         if not (VAULT / name).is_file():
             raise ConfigError(f"rule source missing: {name}")
     register = (VAULT / "VAULT-OPERATIONS.md").read_text(encoding="utf-8")
-    for skill in sorted((VAULT / ".claude" / "skills").glob("*/SKILL.md")):
-        name = skill.parent.name
+    on_disk = {skill.parent.name for skill in sorted((VAULT / ".claude" / "skills").glob("*/SKILL.md"))}
+    for name in sorted(on_disk):
         if f"| {name} |" not in register:
             found.append(("VAULT-OPERATIONS.md", f"skill '{name}' missing in the skill register"))
+    reg_section = re.search(r"^##\s+Skill register\s*$(.*?)(?=^## |\Z)", register, re.M | re.S)
+    if reg_section:
+        seen_sep = False
+        for line in reg_section.group(1).splitlines():
+            if not line.startswith("|"):
+                continue
+            if set(line) <= set("|- "):
+                seen_sep = True
+                continue
+            if seen_sep:
+                cells = [c.strip() for c in line.strip().strip("|").split("|")]
+                if cells and cells[0] and cells[0] not in on_disk:
+                    found.append(("VAULT-OPERATIONS.md", f"skill '{cells[0]}' in register has no SKILL.md"))
     index = (VAULT / "CLAUDE.md").read_text(encoding="utf-8")
     for convention in sorted((VAULT / "Vault Operations" / "Conventions").glob("*.md")):
         if f"[[{convention.stem}]]" not in index:
@@ -156,9 +170,20 @@ def check(fixtures: bool = False, hard_only: bool = False, integrity_only: bool 
     docs = collect(fixtures)
     # Links may point outside the checked scope, so targets resolve against the whole vault.
     everything = {**collect(False), **collect(True)}
-    by_stem = {Path(rel).stem: rel for rel in everything}
+    stems_map: dict[str, list[str]] = {}
+    for rel in everything:
+        stems_map.setdefault(Path(rel).stem, []).append(rel)
+    by_stem = {stem: paths[0] for stem, paths in stems_map.items() if len(paths) == 1}
     texts = {rel: path.read_text(encoding="utf-8") for rel, path in everything.items()}
     hard, measured = [], []
+
+    if not hard_only:
+        for stem, paths in sorted(stems_map.items()):
+            if len(paths) > 1:
+                for rel in paths:
+                    if rel in docs:
+                        others = ", ".join(p for p in paths if p != rel)
+                        measured.append((rel, f"duplicate filename '{stem}', also in {others}"))
 
     links: dict[str, set[str]] = {}
     for rel in docs:
@@ -168,6 +193,9 @@ def check(fixtures: bool = False, hard_only: bool = False, integrity_only: bool 
         if not hard_only:
             for target, anchor in RE_LINK.findall(plain):
                 target = target.strip() or Path(rel).stem
+                if target in stems_map and len(stems_map[target]) > 1:
+                    measured.append((rel, f"ambiguous link [[{target}]]"))
+                    continue
                 if target not in by_stem:
                     measured.append((rel, f"dead link [[{target}]]"))
                     continue
@@ -199,7 +227,7 @@ def check(fixtures: bool = False, hard_only: bool = False, integrity_only: bool 
 
         if isinstance(tags, list) and not int(rules["tags_min"]) <= len(tags) <= int(rules["tags_max"]):
             measured.append((rel, f"{len(tags)} tags, expected {rules['tags_min']} to {rules['tags_max']}"))
-        first = re.search(r"^#\s+(.+?)\s*$", body, re.M)
+        first = re.search(r"^#\s+(.+?)\s*$", plain, re.M)
         if not first or not first.group(1).startswith(Path(rel).stem):
             measured.append((rel, "first heading does not begin with the filename"))
         if meta.get("type") == "concept":
@@ -207,7 +235,7 @@ def check(fixtures: bool = False, hard_only: bool = False, integrity_only: bool 
             for section in CONCEPT_SECTIONS:
                 if section not in heads:
                     measured.append((rel, f"concept note lacks '## {section}'"))
-            sources = re.search(r"^## Sources\s*$(.*?)(?=^## |\Z)", body, re.M | re.S)
+            sources = re.search(r"^## Sources\s*$(.*?)(?=^## |\Z)", plain, re.M | re.S)
             if sources and len(re.findall(r"^- ", sources.group(1), re.M)) < 3:
                 measured.append((rel, "fewer than three sources"))
 
@@ -227,7 +255,11 @@ def check(fixtures: bool = False, hard_only: bool = False, integrity_only: bool 
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import render_agents_md
 
-        if not render_agents_md.is_current():
+        try:
+            current = render_agents_md.is_current()
+        except ValueError as err:
+            raise ConfigError(str(err)) from err
+        if not current:
             hard.append(("AGENTS.md", "stale, run python scripts/render_agents_md.py"))
 
     return {"checked": len(docs), "hard": hard, "measured": measured}

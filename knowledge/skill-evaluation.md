@@ -133,10 +133,10 @@ the test that asserts its original defects. The test remains unchanged during th
 trial. This wording was checked against the fixture-protection rule. A fresh agent execution
 of the revised instruction remains untested, and the source fixtures were left intact.
 
-Run from the template root:
+Run from the template root to re-verify the current template checks (the former `scripts/build_site.py` used during the 2026-09-19 trials was retired on 2026-12-26):
 
 ```powershell
-python scripts/build_site.py
+python scripts/build_explorer.py
 python scripts/check_vault.py
 python scripts/check_vault.py --integrity
 python scripts/check_vault.py --fixtures

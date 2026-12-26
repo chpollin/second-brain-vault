@@ -2,23 +2,9 @@
 
 The template follows semantic versioning for the parts it declares stable below. A change that breaks one of them raises the major version. Each version also names its review state, `built`, `reviewed` or `validated`, as [Convention Versions and Review State](Vault%20Operations/Conventions/Convention%20Versions%20and%20Review%20State.md) defines them.
 
-## Unreleased
+## 1.0.0 (2026-12-26), built
 
-### Added
-
-- `Convention Versions and Review State`, a short convention for version numbers and review states in project repositories.
-
-### Changed
-
-- The pages and the favicon show a neutral placeholder mark, `docs/assets/mark.svg`, instead of the DHCraft logo.
-- `Vault Operations/Decision Log.md` and `Vault Operations/Done Log.md` ship empty. The decisions about the template and their reasons moved to `knowledge/decisions.md`.
-- `Convention Curation Round` lists the places that a rule change checks and brings into step, shortens a superseded rule page at once, measures a new check before it is built and adds a usage test of the structure.
-- The register of decisions in `VAULT-OPERATIONS.md` carries only date and short title as links into `Vault Operations/Decision Log.md`.
-- `CLAUDE.md` separates documents read mainly by agents from knowledge documents written for human readers as well, and treats an agent's memory as provisional until its content becomes a rule. `AGENTS.md` was regenerated.
-
-## 1.0.0 (2026-11-15), reviewed
-
-First declared release. The template has been developed in this repository since 2026-09-19, and the history before this version is in Git and in `knowledge/journal.md`.
+First declared release. The template has been developed in this repository since 2026-09-19, and the history before this version is in Git and in `knowledge/journal.md`. This consolidated 1.0.0 state incorporates the December refinements prepared before the first tag: a neutral placeholder mark `docs/assets/mark.svg`, empty scaffolds for `Vault Operations/Decision Log.md` and `Vault Operations/Done Log.md`, `Convention Versions and Review State`, the rule-change and usage-test additions in `Convention Curation Round`, removal of the secondary note browser `docs/notes.html` and the retired `scripts/build_site.py`, hardened checker and generator error handling, consistent language and theme controls on the method page and decision view, and generalized public documentation under `knowledge/`.
 
 ### Stable
 
@@ -27,14 +13,12 @@ First declared release. The template has been developed in this repository since
 - The frontmatter vocabularies of `type` and `status` and the field profiles, maintained in the YAML block of `Vault Operations/Conventions/Convention Frontmatter Field Profiles.md`, and the tag vocabulary in `TAG-TAXONOMY.md`.
 - The ACTIVE-WORK field names in `Vault Operations/Conventions/Convention ACTIVE-WORK Fields.md`.
 
-Skills, conventions, the method page and the knowledge explorer may change in minor versions as long as the stable parts keep working.
+Skills, conventions, the method page and the decision view may change in minor versions as long as the stable parts keep working.
 
 ### Review
 
-- Executable checks: `check_vault.py`, `build_explorer.py --check`, the Python test suite, ruff, the Node tests of the method page and `node --check` on every page script, all passing, and the Pages workflow passing on the pushed state.
-- A fresh-context agent cloned the template and followed Getting started steps 1 to 3, including a refused commit with a faulty note.
-- A second fresh-context agent read the rule sources against each other and against the check script.
-- A third compared the published method page with the repository and read the whole release diff, with no substantial finding left.
+- Executable checks: `check_vault.py`, `check_vault.py --fixtures`, `build_explorer.py --check`, the Python test suite, the Node test of the method page and `node --check` on every page script, all passing. Ruff runs in `.github/workflows/pages.yml` and was not installed in the local environment.
+- Earlier fresh-context reviews on 2026-11-15 checked Getting started steps 1 to 3, the rule sources against each other and against the check script, and the published method page against the repository.
 - Not checked: opening the vault in Obsidian and a real working session with an agent. The owner's acceptance, which would make this version `validated`, is pending together with the tag.
 
 ### Supported

@@ -49,6 +49,9 @@ function translate() {
   for (const node of document.querySelectorAll("[data-t-alt]")) {
     if (node.dataset.tAlt in PAGE_DE) node.setAttribute("alt", PAGE_DE[node.dataset.tAlt]);
   }
+  for (const node of document.querySelectorAll("[data-t-content]")) {
+    if (node.dataset.tContent in PAGE_DE) node.setAttribute("content", PAGE_DE[node.dataset.tContent]);
+  }
 }
 
 const lang = currentLang();
@@ -85,4 +88,17 @@ toggle.addEventListener("click", () => {
   root.setAttribute("data-theme", next);
   store(THEME_KEY, next);
   labelToggle();
+});
+
+// Give every copy button created by dhcraft-copy.js a distinct accessible name from its block.
+document.addEventListener("DOMContentLoaded", () => {
+  const prefix = lang === "de" ? "Kopieren" : "Copy";
+  const citationLabel = lang === "de" ? "Zitation kopieren" : "Copy citation";
+  for (const figure of document.querySelectorAll("figure.dh-code")) {
+    const button = figure.querySelector(".dh-copy");
+    if (!button) continue;
+    const caption = figure.querySelector("figcaption")?.textContent?.trim();
+    if (caption) button.setAttribute("aria-label", `${prefix}: ${caption}`);
+    else if (figure.dataset.copyTarget === "citation") button.setAttribute("aria-label", citationLabel);
+  }
 });

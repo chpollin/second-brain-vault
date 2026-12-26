@@ -119,7 +119,7 @@ The profile is written to `.local/persona/Research Persona.md`, a folder that Gi
 
 You can keep only the notes and skills you need, as long as their dependencies stay. The check script needs `scripts/check_vault.py` with `scripts/render_agents_md.py`, the rule sources `Convention Frontmatter Field Profiles` and `TAG-TAXONOMY.md`, `CLAUDE.md`, `HOME.md` and `VAULT-OPERATIONS.md`. It also compares the skills under `.claude/skills/` and the conventions under `Vault Operations/Conventions/` with their registers. Each skill names further conventions and templates in its `Reads` section.
 
-Before removing a skill or convention, search the vault for its name, including `.claude/`, `scripts/` and `tests/`. Remove it together with its register entry, navigation links and dependent instructions, regenerate `AGENTS.md` after a change to `CLAUDE.md`, then run `python scripts/check_vault.py` and `python -m pytest -q`. Some tests describe the distributed template and need an explicit change when a named component goes, such as the known-file assertion for `Convention Skills` in `tests/test_build_site.py`. Keep the checks for broken links, required rule sources and stale generated files.
+Before removing a skill or convention, search the vault for its name, including `.claude/`, `scripts/` and `tests/`. Remove it together with its register entry, navigation links and dependent instructions, regenerate `AGENTS.md` after a change to `CLAUDE.md`, then run `python scripts/check_vault.py` and `python -m pytest -q`. Keep the checks for broken links, required rule sources, skill references and stale generated files.
 
 The skills `project-knowledge` and `vault-orient` matter only if you keep code repositories next to the vault. `active-work-report` matters only if you use `ACTIVE-WORK.md` as your board. `paper-develop` supports compact paper drafting and `workflow-design` the design of agentic workflows. The skill register in `VAULT-OPERATIONS.md` describes all skills.
 
@@ -178,7 +178,7 @@ second-brain-vault/
 python -m http.server --directory docs
 ```
 
-Then open `http://localhost:8000`, `http://localhost:8000/?lang=de` and `http://localhost:8000/explorer.html`, the decision view of the example, with the note browser `notes.html`. The workflow `.github/workflows/pages.yml` builds the data, runs the checks and publishes `docs/` when `main` is pushed. It requires the repository's Pages source to be set to GitHub Actions. Removing the pages requires adapting their data checks, privacy test, navigation links and workflow before deleting the files.
+Then open `http://localhost:8000`, `http://localhost:8000/?lang=de` and `http://localhost:8000/explorer.html`, the decision view of the example. The workflow `.github/workflows/pages.yml` builds the data, runs the checks and publishes `docs/` when `main` is pushed. It requires the repository's Pages source to be set to GitHub Actions. Removing the pages requires adapting their data checks, privacy test, navigation links and workflow before deleting the files.
 
 ## What is deliberately left out
 

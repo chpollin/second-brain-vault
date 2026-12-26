@@ -102,24 +102,6 @@
   .part > .dh-code { margin: 0; max-inline-size: 56rem; }
   .plain { display: grid; gap: var(--dh-space-2); max-inline-size: var(--measure); }
   .plain li { color: var(--ink-soft); }
-
-  /* Reading styles of the explorer pages. */
-  .prose { display: grid; gap: var(--dh-space-3); min-inline-size: 0; overflow-wrap: anywhere; }
-  .prose h1 { font-size: var(--step-2); }
-  .prose h2 { font-size: var(--step-1); margin-block-start: var(--dh-space-2); }
-  .prose h3, .prose h4 { font-size: var(--step-0); }
-  .prose ul, .prose ol { padding-inline-start: 1.3rem; list-style: revert; }
-  .prose pre { background: var(--ground-alt); padding: var(--dh-space-3); border-radius: var(--dh-radius-s); overflow-x: auto; }
-  .prose table { font-size: var(--step--1); display: block; overflow-x: auto; border-collapse: collapse; }
-  .prose th, .prose td { text-align: start; vertical-align: top; padding: var(--dh-space-2) var(--dh-space-3) var(--dh-space-2) 0; border-block-end: 1px solid var(--edge); }
-  .prose blockquote, .prose .callout { margin: 0; padding: var(--dh-space-2) var(--dh-space-4); border-inline-start: 3px solid var(--accent); background: var(--ground-alt); border-radius: var(--dh-radius-s); }
-  .prose .callout-title { font-weight: 700; }
-  .prose .inline-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.15rem var(--dh-space-3); font-size: var(--step--1); }
-  .prose .inline-fields dt { font-family: var(--mono); color: var(--ink-soft); }
-  .prose .block-id, .prose .footnotes { font-size: var(--step--1); color: var(--ink-soft); }
-  .prose .dead-link { color: var(--ink-soft); text-decoration: line-through; }
-  .frontmatter { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.1rem var(--dh-space-3); font-family: var(--mono); font-size: var(--step--1); background: var(--ground-alt); padding: var(--dh-space-2) var(--dh-space-3); border-radius: var(--dh-radius-s); }
-  .frontmatter dt { color: var(--ink-soft); }
 }
 
 @layer utilities {

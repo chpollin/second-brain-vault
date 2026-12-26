@@ -9,6 +9,8 @@ export const HTML_KEYS = new Set(["intro.p1", "intro.p3", "intro.p4", "example.s
 const GH = "https://github.com/chpollin/second-brain-vault";
 
 export const PAGE_DE = {
+  "meta.title": "Second Brain Vault",
+  "meta.description": "Eine Vorlage für einen Obsidian-Vault, den eine Person gemeinsam mit einem KI-Agenten führt, mit geschriebenen Regeln, synthetischen Beispielnotizen, Prüfungen und einem durchgearbeiteten Beispiel.",
   "skip": "Zum Inhalt",
   "nav.label": "Hauptnavigation",
   "nav.reuse": "Nachnutzen",
