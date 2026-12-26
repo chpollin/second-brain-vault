@@ -36,6 +36,8 @@ Five control documents live in the vault root. [[HOME]] is the navigation hub. [
 | `Vault Operations/` | the vault's knowledge about itself, conventions, templates, decision log, fixtures |
 | `.claude/` | shared rules and skills, read according to the agent's loading mechanism |
 | `scripts/` | checks and generators |
+| `tests/` | automated checks for rules, explorer data and the method page |
+| `docs/` | public method page, decision view and synthetic example domain |
 | `knowledge/` | purpose, requirements, integration and maintenance history, adapted for a personal instance |
 
 ## The four axes
@@ -60,7 +62,7 @@ Every rule lies on exactly one of three tiers. The tier says who enforces it and
 
 Hard rules are checked at commit and rejected on violation by `scripts/hooks/pre-commit`. They cover the required frontmatter core, the closed vocabularies of `type` and `status`, tags registered in [[TAG-TAXONOMY]], the ISO format of `created`, and a current [[AGENTS]].
 
-Measured rules are checkable but need judgement in the single case, so they do not block. `python scripts/check_vault.py` lists them on demand. They cover link and anchor integrity, reachability from [[HOME]], the sections Summary, Sources and Related and the number of sources of concept notes, the first heading against the filename, the number of tags, and the registers of skills and conventions. A finding is a work list.
+Measured rules are checkable but need judgement in the single case, so they do not block. `python scripts/check_vault.py` lists them on demand. They cover link and anchor integrity, duplicate filenames and ambiguous wikilinks, reachability from [[HOME]], the sections Summary, Sources and Related and the number of sources of concept notes, the first heading against the filename, the number of tags, and the registers of skills and conventions. A finding is a work list.
 
 Heuristic rules are not machine-decidable and remain judgement in curation. They cover granularity, the right of a note to exist through a foreseeable use, and document length.
 

@@ -74,6 +74,43 @@ def test_block_list_tags_are_read_like_inline_lists() -> None:
     assert meta["status"] == "draft"
 
 
+def test_scalar_tag_is_checked_against_tags_min(monkeypatch, tmp_path) -> None:
+    profiles = tmp_path / "Vault Operations" / "Conventions" / "Convention Frontmatter Field Profiles.md"
+    profiles.parent.mkdir(parents=True)
+    profiles.write_text(
+        "---\ntype: knowledge\ncreated: 2026-01-01\ntags: [knowledge, workflow]\nstatus: draft\n---\n"
+        "# Convention Frontmatter Field Profiles\n\n## Required core\n\n"
+        "```yaml\nrequired: [type, created, tags, status]\ntype: [knowledge, vault-organisation]\n"
+        "status: [draft]\ntags_min: 2\ntags_max: 4\nstatus_optional_for: [vault-organisation]\n```\n",
+        encoding="utf-8",
+    )
+    taxonomy = tmp_path / "TAG-TAXONOMY.md"
+    taxonomy.write_text(
+        "---\ntype: vault-organisation\ncreated: 2026-01-01\ntags: [knowledge, workflow]\n---\n"
+        "# TAG-TAXONOMY\n\n`knowledge, workflow`\n\n## Rules\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "HOME.md").write_text(
+        "---\ntype: vault-organisation\ncreated: 2026-01-01\ntags: [knowledge, workflow]\n---\n"
+        "# HOME\n[[Single Tag]]\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "Single Tag.md").write_text(
+        "---\ntype: knowledge\ncreated: 2026-01-01\ntags: knowledge\nstatus: draft\n---\n# Single Tag\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "VAULT-OPERATIONS.md").write_text("# VAULT-OPERATIONS\n", encoding="utf-8")
+    (tmp_path / "CLAUDE.md").write_text("# CLAUDE\n", encoding="utf-8")
+    monkeypatch.setattr(check_vault, "VAULT", tmp_path)
+    monkeypatch.setattr(check_vault, "PROFILES", profiles)
+    monkeypatch.setattr(check_vault, "TAXONOMY", taxonomy)
+    import render_agents_md
+
+    monkeypatch.setattr(render_agents_md, "is_current", lambda: True)
+    result = check_vault.check()
+    assert ("Single Tag.md", "1 tags, expected 2 to 4") in result["measured"]
+
+
 def test_codeblock_headings_are_not_counted_as_anchors() -> None:
     body = "# Real Title\n\n```markdown\n# Fake Title\n## Fake Heading\n^fake-block\n```\n\n## Real Section\n"
     found = check_vault.anchors(body)
@@ -156,9 +193,13 @@ def test_task_types_and_skill_reads_resolve_to_existing_files_and_anchors() -> N
     re_skill = re.compile(r"skill `([\w-]+)`")
     re_mode = re.compile(r"mode (\w+)")
     re_read_path = re.compile(r"`([^`\n]+\.(?:md|py|toml|json))(#[^`\n]*)?`")
-    optional_paths = {
-        ".local/persona/Research Persona.md",
-        "knowledge/governance.md",
+    optional_paths = {".local/persona/Research Persona.md"}
+    repo_local_reads = {
+        "project-knowledge": {
+            "knowledge/INDEX.md",
+            "knowledge/journal.md",
+            "knowledge/governance.md",
+        }
     }
 
     checked_skills: set[str] = set()
@@ -185,7 +226,7 @@ def test_task_types_and_skill_reads_resolve_to_existing_files_and_anchors() -> N
         reads = re.search(r"^##\s+Reads\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
         assert reads is not None, f"{skill_name} lacks ## Reads"
         for rel_path, anchor in re_read_path.findall(reads.group(1)):
-            if rel_path in optional_paths:
+            if rel_path in optional_paths or rel_path in repo_local_reads.get(skill_name, set()):
                 continue
             target = vault / rel_path
             assert target.is_file(), f"{skill_name} Reads points to missing file: {rel_path}"

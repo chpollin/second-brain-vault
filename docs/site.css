@@ -1,7 +1,7 @@
 /* Second Brain method page, after the Promptotyping start page as reference. Loads after the
    shared DHCraft tokens and building blocks under assets/dhcraft/, whose rules sit in the
-   layer dh and lose to every layer declared here. The explorer pages load this file too, for
-   the short role names and the reading styles. */
+   layer dh and lose to every layer declared here. The decision view loads this file too, for
+   the short role names and the shared header and footer styles. */
 @layer dh, reset, base, layout, components, utilities;
 
 /* Site roles, all derived from the shared tokens. The page opens light: index.html sets

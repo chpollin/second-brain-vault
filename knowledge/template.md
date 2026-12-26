@@ -7,8 +7,10 @@ The maintained description is organized by the question it answers.
 - [Project](project.md) defines the purpose, audience and evidence boundary.
 - [Specification](specification.md) defines the components, constraints and checks.
 - [Integration](integration.md) defines ownership, separate tools and distribution.
-- [Design](design.md) describes the method page and knowledge explorer.
-- [Journal](journal.md) records derivation and subsequent decisions.
+- [Design](design.md) describes the method page and decision view.
+- [Decisions](decisions.md) records the rules of the template and their reasons.
+- [Journal](journal.md) records open work, derivation and subsequent decisions.
 - [Skill evaluation](skill-evaluation.md) records the bounded synthetic trials.
+- [Research workflow](research-workflow.md), [evaluation](evaluation.md), [episode template](episode-template.md) and [paper](paper.md) cover the research design and prospective study.
 
 This address remains valid for references from other repositories. Start with the [knowledge index](INDEX.md) for further work.

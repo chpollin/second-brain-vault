@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-SERVED = {".json", ".md", ".html", ".js", ".css"}
+SERVED = {".json", ".md", ".html", ".js", ".css", ".svg"}
 # Local home paths and the names of the owner's private working repositories must never reach
 # the site. The template's own documented default `.local/persona/` is public text and allowed.
 FORBIDDEN = re.compile(
@@ -19,7 +19,7 @@ EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 
 def served_texts():
     for path in sorted(DOCS.rglob("*")):
-        if path.is_file() and path.suffix in SERVED and "demo" not in path.parts:
+        if path.is_file() and path.suffix in SERVED:
             yield path, path.read_text(encoding="utf-8")
 
 

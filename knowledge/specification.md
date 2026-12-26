@@ -13,7 +13,7 @@ The template supports bringing together, organizing and connecting knowledge hel
 | Optional personal profile | Neutral persona template and `persona-init` | Derive an inspectable profile through source reading and dialogue, with personal claims distinguished from inference |
 | Structural checks | `scripts/check_vault.py`, generator, commit hook and tests | Check decidable requirements and report measured findings for judgement |
 | Synthetic test material | `Vault Operations/Fixtures/` and skill `evals/` | Preserve registered defects and expected behaviour for bounded trials |
-| Public method page | `docs/index.html`, `docs/content.js`, `docs/site.css`, `docs/assets/dhcraft/` | One static page after the Promptotyping start page, opening light, with a standalone SVG main figure in `docs/images/`, in English and German, readable without JavaScript, with a prompt demo on the synthetic example domain, without serving `knowledge/` |
+| Public method page | `docs/index.html`, `docs/content.js`, `docs/page.js`, `docs/site.css`, `docs/assets/dhcraft/` | One static page after the Promptotyping start page, opening light, with a standalone SVG main figure in `docs/images/`, in English and German, readable without JavaScript, with a prompt demo on the synthetic example domain, without serving `knowledge/` |
 | Decision view | `docs/explorer.html`, `docs/decision.js`, `docs/decision.css` | Follow the curated visual grounds, derivation and scope of the photo-format decision; select an object to read its original evidence in place |
 | Research procedure | [Evaluation](evaluation.md) and [episode template](episode-template.md) | Preserve the sources, interventions and outcomes of an observed episode, with missing stages explicit |
 
@@ -34,7 +34,7 @@ Skills are executable procedures when an agent reads and follows them. A skill f
 
 ## Explorer requirements
 
-The explorer reads only `docs/example/`. Each resolved reference retains its direction, literal occurrence, source line and excerpt. Unresolved references preserve their reason, including references outside the example boundary, so they can be distinguished from missing notes. Connected components and isolated notes are structural review candidates. The interface follows the [task and interaction contract](design.md#knowledge-explorer), and the [review tasks](evaluation.md#knowledge-explorer-review) keep observed usability separate from technical correctness and operator acceptance.
+`scripts/build_explorer.py` reads only `docs/example/` and builds the deterministic payload `docs/explorer.json` with note metadata, literal directed references, unresolved references with their reason and connected components. After the secondary note browser was retired on 2026-12-26, `docs/explorer.html` (`docs/decision.js`) consumes the note titles and existence checks from `docs/explorer.json` and fetches the four curated source notes to display exact frontmatter-inclusive evidence lines in place; the remaining graph fields in `docs/explorer.json` stay available as a machine-readable synthetic export until a narrower manifest is decided. The interface follows the [task and interaction contract](design.md#knowledge-explorer), and the [review tasks](evaluation.md#knowledge-explorer-review) keep observed usability separate from technical correctness and operator acceptance.
 
 ## Versions
 
@@ -45,7 +45,7 @@ The template is versioned from 1.0.0 on. [CHANGELOG.md](../CHANGELOG.md) states 
 Run the following after a template change:
 
 ```powershell
-python scripts/render_agents_md.py
+python scripts/render_agents_md.py --check
 python scripts/build_explorer.py
 python scripts/build_explorer.py --check
 python scripts/check_vault.py

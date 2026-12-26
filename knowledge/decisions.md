@@ -52,7 +52,7 @@ are recorded in `knowledge/skill-evaluation.md`.
 
 ## 2026-09-19 Skill evaluation and bounded execution
 
-Synthetic trials exposed an ambiguous external read boundary, conflicting synthesis defaults, repeated confirmation after an explicit update order and an ungrammatical English example. The affected skills now state the intended behaviour directly. Authorized content repairs refresh the generated explorer before their closing checks when it is present. Read-only runs preserve the files.
+Synthetic trials exposed an ambiguous external read boundary, conflicting synthesis defaults, repeated confirmation after an explicit update order and an ungrammatical English example. The affected skills now state the intended behaviour directly. At that time authorized content repairs also refreshed the generated vault explorer before their closing checks (superseded once `docs/explorer.json` was scoped exclusively to `docs/example/`). Read-only runs preserve the files.
 
 Every skill now carries reusable evaluation cases. Expected outcomes remain separate from observed results in the template's `knowledge/skill-evaluation.md`. The dissolution cases preserve registered fixtures, require explicit evidence that a logistical question is resolved and leave fictional bibliographic disagreements unsettled without a source. The source fixtures and the checks that expect their defects stay unchanged.
 

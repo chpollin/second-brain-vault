@@ -10,7 +10,7 @@ that checks nothing must not end as passed.
 Usage:
     python scripts/check_vault.py              all checks, fixtures skipped
     python scripts/check_vault.py --hard       hard checks only (commit hook)
-    python scripts/check_vault.py --integrity  links, anchors and reachability only
+    python scripts/check_vault.py --integrity  links, anchors, duplicates, reachability and registers only
     python scripts/check_vault.py --fixtures   check only the fixture folder
     python scripts/check_vault.py --json       machine-readable result
 
@@ -219,14 +219,16 @@ def check(fixtures: bool = False, hard_only: bool = False, integrity_only: bool 
         if "created" in meta and not RE_DATE.match(str(meta["created"])):
             hard.append((rel, "created is not an ISO date"))
         tags = meta.get("tags", [])
-        for tag in tags if isinstance(tags, list) else [tags]:
+        tag_list = tags if isinstance(tags, list) else ([tags] if tags else [])
+        for tag in tag_list:
             if tag not in rules["tags"]:
                 hard.append((rel, f"tag '{tag}' not registered in TAG-TAXONOMY"))
         if hard_only:
             continue
 
-        if isinstance(tags, list) and not int(rules["tags_min"]) <= len(tags) <= int(rules["tags_max"]):
-            measured.append((rel, f"{len(tags)} tags, expected {rules['tags_min']} to {rules['tags_max']}"))
+        if not int(rules["tags_min"]) <= len(tag_list) <= int(rules["tags_max"]):
+            lo, hi = rules["tags_min"], rules["tags_max"]
+            measured.append((rel, f"{len(tag_list)} tags, expected {lo} to {hi}"))
         first = re.search(r"^#\s+(.+?)\s*$", plain, re.M)
         if not first or not first.group(1).startswith(Path(rel).stem):
             measured.append((rel, "first heading does not begin with the filename"))

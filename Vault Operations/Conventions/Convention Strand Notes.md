@@ -35,7 +35,7 @@ A strand note is a `knowledge` document with the tag `strand`. The existing clas
 4. [[Note A]] and [[Note D]] combine into [[Note E]]. One sentence on what E adds.
 ```
 
-A step without a reason is incomplete and belongs under Open Points. The relation stands in the step sentence. No frontmatter field carries it, because [[Convention Frontmatter Field Profiles]] admits no field without a reader, and the wikilinks in the steps already give the explorer and the agent the targets.
+A step without a reason is incomplete and belongs under Open Points. The relation stands in the step sentence. No frontmatter field carries it, because [[Convention Frontmatter Field Profiles]] admits no field without a reader, and the wikilinks in the steps already give Obsidian's graph and backlinks, and the agent, the targets.
 
 ## Relation vocabulary
 

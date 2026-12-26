@@ -22,11 +22,11 @@ const DE = {
 };
 const t = de ? {derive:'ableiten', evidence:'Originalbeleg', line:'Original, Zeile'} : {derive:'derive', evidence:'Original evidence', line:'Original, line'};
 document.documentElement.lang = lang;
+document.querySelectorAll('[data-href]').forEach(node => { node.href = node.dataset.href + '?lang=' + lang; });
 if (de) {
   document.title = 'Warum TIFF? Second Brain Vault';
   document.querySelectorAll('[data-t]').forEach(node => { node.textContent = DE[node.dataset.t]; });
   document.querySelectorAll('[data-t-label]').forEach(node => node.setAttribute('aria-label', DE[node.dataset.tLabel]));
-  document.querySelectorAll('[data-href]').forEach(node => { node.href = node.dataset.href + '?lang=de'; });
 }
 const other = de ? 'en' : 'de';
 const langLink = document.getElementById('lang-switch');
@@ -108,7 +108,7 @@ function render(key) {
     const object=root.querySelector(`[data-key="${active}"]`);
     const evidence=document.createElement('div');evidence.className='evidence';evidence.id='selected-evidence';evidence.setAttribute('role','region');evidence.setAttribute('aria-label',t.evidence);
     const quote=document.createElement('blockquote');quote.lang='en';quote.textContent=lines[index].replace(/^[-*] /,'').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,(_,target,label)=>label||target);
-    const link=document.createElement('a');link.href=id;link.textContent=note.title;
+    const link=document.createElement('a');link.href='https://github.com/chpollin/second-brain-vault/blob/main/docs/'+encodeURI(id);link.textContent=note.title;
     const line=document.createElement('span');line.className='line-label';line.textContent=`${t.line} ${index+1}`;
     evidence.append(quote,link,line);object.append(evidence);
     const button=object.querySelector('button');button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls','selected-evidence');

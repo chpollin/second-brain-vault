@@ -28,3 +28,30 @@ test("no middle dot as separator in page text", () => {
   assert.equal(html.includes("·"), false);
   assert.equal(Object.values(PAGE_DE).some((value) => value.includes("·")), false);
 });
+
+const explorerHtml = readFileSync(new URL("../docs/explorer.html", import.meta.url), "utf8");
+const decisionJs = readFileSync(new URL("../docs/decision.js", import.meta.url), "utf8");
+const deBlock = decisionJs.match(/const DE = (\{[\s\S]*?\n\});/);
+const decisionDe = deBlock ? new Function(`return ${deBlock[1]};`)() : {};
+const explorerKeys = new Set(
+  [...explorerHtml.matchAll(/data-t(?:-label)?="([^"]+)"/g)].map((match) => match[1]),
+);
+
+test("every marked element in explorer.html has a German entry in decision.js", () => {
+  assert.deepEqual([...explorerKeys].filter((key) => !(key in decisionDe)), []);
+  assert.deepEqual(Object.keys(decisionDe).filter((key) => !explorerKeys.has(key)), []);
+  assert.equal(explorerHtml.includes("·"), false);
+  assert.equal(Object.values(decisionDe).some((value) => value.includes("·")), false);
+});
+
+test("every curated evidence selector in decision.js resolves to a line in docs/example", () => {
+  const decisionMatch = decisionJs.match(/const decision = '([^']+)';/);
+  const specsMatch = decisionJs.match(/const specs = (\{[\s\S]*?\n\});/);
+  assert.ok(decisionMatch && specsMatch, "decision path and specs must be present");
+  const specs = new Function("decision", `return ${specsMatch[1]};`)(decisionMatch[1]);
+  for (const [key, [relPath, prefix]] of Object.entries(specs)) {
+    const text = readFileSync(new URL(`../docs/${relPath}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
+    const found = text.split("\n").some((line) => line.includes(prefix));
+    assert.ok(found, `decision.js spec '${key}' prefix not found in docs/${relPath}: ${prefix}`);
+  }
+});

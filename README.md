@@ -162,8 +162,8 @@ second-brain-vault/
 │   └── Repo Directory.md      which repository belongs to which project
 ├── .claude/rules/             rules selected by document path
 ├── .claude/skills/            procedures, registered in VAULT-OPERATIONS.md
-├── scripts/                   check script, AGENTS.md generator, site builders, commit hook
-├── tests/                     tests of the checks and the site builders
+├── scripts/                   check script, AGENTS.md generator, explorer builder, commit hook
+├── tests/                     tests of the checks, explorer data and method page
 ├── docs/                      method page and knowledge explorer, published through GitHub Pages
 └── knowledge/                 purpose, requirements, design and history of this template
 ```
